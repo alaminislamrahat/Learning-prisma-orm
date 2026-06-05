@@ -61,21 +61,40 @@ async function run() {
 
     // const deleteUser = await prisma.user.delete({
     //     where : {
-    //         id : 1
+    //         id : 2
     //     }
     // })
 
-    const getUserDataById = await prisma.user.findUnique({
+    // console.log(deleteUser)
+
+    //!find single data
+    // const getUserDataById = await prisma.user.findUnique({
+    //     where: {
+    //         id: 2
+    //     },
+    //     include: {
+    //         posts: true,
+    //         profile: true
+    //     }
+    // })
+
+    // console.log(getUserDataById)
+
+
+    //!upsert
+    const upsertUser = await prisma.user.upsert({
         where: {
-            id: 1
+            email : "rahat@gmail.com"
         },
-        include: {
-            posts: true,
-            profile: true
+        update: {
+            name: "Rahat"
+        },
+        create: {
+            name: "Rahat",
+            email: "rahat@gmail.com"
         }
     })
-
-    console.log(getUserDataById)
+    console.log(upsertUser)
 }
 
 run()
